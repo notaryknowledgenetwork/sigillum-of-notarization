@@ -1,0 +1,700 @@
+/* ==========================================================================
+   Derrick Spruill, MBA — Official Personal Logo Widget Styles
+   Scoped strictly under .ds-logo-* so it drops cleanly into any website.
+   Zero external dependencies. Supports dark/light themes, keyboard focus,
+   reduced motion, mobile touch viewports, and print brand sheets.
+   ========================================================================== */
+
+.ds-logo-root {
+  --ds-navy: #0f172a;
+  --ds-navy-2: #1e293b;
+  --ds-gold: #eab308;
+  --ds-crimson: #8b1e2d;
+  --ds-ivory: #faf9f5;
+  --ds-slate: #475569;
+  --ds-border: #e2e8f0;
+  --ds-surface: #ffffff;
+  --ds-text: #0f172a;
+  --ds-muted: #64748b;
+  --ds-radius: 16px;
+  --ds-shadow: 0 18px 46px -12px rgba(15, 23, 42, 0.24), 0 4px 14px rgba(15, 23, 42, 0.08);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.4;
+  color: var(--ds-text);
+  z-index: 20;
+}
+
+.ds-logo-root *,
+.ds-logo-root *::before,
+.ds-logo-root *::after,
+.ds-logo-modal-overlay *,
+.ds-logo-ctx-menu * {
+  box-sizing: border-box;
+}
+
+.ds-logo-trigger {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.ds-logo-trigger:hover {
+  transform: translateY(-1px);
+  border-color: rgba(234, 179, 8, 0.55);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+}
+
+.ds-logo-trigger:focus-visible {
+  outline: 3px solid var(--ds-gold);
+  outline-offset: 2px;
+}
+
+.ds-logo-img {
+  display: block;
+  width: var(--ds-logo-size, 56px);
+  height: var(--ds-logo-size, 56px);
+  object-fit: contain;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.ds-logo-label-wrap {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+  padding-right: 6px;
+}
+
+.ds-logo-label-name {
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: currentColor;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ds-logo-label-sub {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.78;
+}
+
+.ds-logo-verified {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #eab308;
+  font-size: 10px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.ds-logo-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid var(--ds-border);
+  background: var(--ds-surface);
+  color: var(--ds-navy);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-logo-info-btn:hover,
+.ds-logo-info-btn:focus-visible {
+  background: var(--ds-navy);
+  color: var(--ds-gold);
+  border-color: var(--ds-navy);
+  outline: none;
+}
+
+/* Hover Quick-Info Popover Card */
+.ds-logo-popover {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 320px;
+  max-width: calc(100vw - 24px);
+  background: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-top: 4px solid var(--ds-gold);
+  border-radius: var(--ds-radius);
+  padding: 16px;
+  box-shadow: var(--ds-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(0.98);
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  z-index: 9990;
+  color: #0f172a;
+  text-align: left;
+}
+
+.ds-logo-popover.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ds-logo-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.ds-logo-pop-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--ds-ivory);
+  border: 1px solid var(--ds-border);
+  padding: 3px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.ds-logo-pop-name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-logo-pop-loc {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #475569;
+  font-weight: 500;
+}
+
+.ds-logo-pop-tag {
+  margin: 0 0 12px;
+  font-size: 12.5px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.ds-logo-pop-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ds-logo-pop-visit {
+  grid-column: 1 / -1;
+}
+
+.ds-logo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.ds-logo-btn:hover,
+.ds-logo-btn:focus-visible {
+  background: #e2e8f0;
+  outline: 2px solid #eab308;
+  outline-offset: 1px;
+}
+
+.ds-logo-btn-primary {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.ds-logo-btn-primary:hover,
+.ds-logo-btn-primary:focus-visible {
+  background: #1e293b;
+  color: #fde047;
+}
+
+.ds-logo-pop-foot {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 11.5px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Right-click brand context menu */
+.ds-logo-ctx-menu {
+  position: fixed;
+  z-index: 10050;
+  min-width: 240px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-top: 3px solid #eab308;
+  border-radius: 12px;
+  padding: 6px;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.25);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+  display: none;
+}
+
+.ds-logo-ctx-menu.is-open {
+  display: block;
+}
+
+.ds-logo-ctx-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ds-logo-ctx-item:hover,
+.ds-logo-ctx-item:focus-visible {
+  background: #0f172a;
+  color: #fde047;
+  outline: none;
+}
+
+.ds-logo-ctx-sep {
+  height: 1px;
+  background: #e2e8f0;
+  margin: 5px 6px;
+}
+
+/* Quick View Lightbox Modal */
+.ds-logo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Arial, sans-serif;
+}
+
+.ds-logo-modal-overlay.is-open {
+  display: flex;
+}
+
+.ds-logo-modal {
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #faf9f5;
+  color: #0f172a;
+  border-radius: 22px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 30px 70px rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+}
+
+.ds-logo-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: #0f172a;
+  color: #ffffff;
+  border-bottom: 3px solid #eab308;
+  border-radius: 21px 21px 0 0;
+}
+
+.ds-logo-modal-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-logo-modal-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.ds-logo-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ds-logo-modal-close:hover,
+.ds-logo-modal-close:focus-visible {
+  background: #eab308;
+  color: #0f172a;
+  outline: none;
+}
+
+.ds-logo-modal-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 20px;
+  padding: 20px 22px 24px;
+}
+
+.ds-logo-stage-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-logo-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ds-logo-pill {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ds-logo-pill.is-active {
+  background: #0f172a;
+  color: #fde047;
+  border-color: #0f172a;
+}
+
+.ds-logo-stage {
+  min-height: 300px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 20px;
+  transition: background 0.2s ease;
+}
+
+.ds-logo-stage.bg-ivory { background: #faf9f5; }
+.ds-logo-stage.bg-white { background: #ffffff; }
+.ds-logo-stage.bg-navy { background: #0f172a; }
+.ds-logo-stage.bg-slate { background: #1e293b; }
+.ds-logo-stage.bg-checker {
+  background-color: #f1f5f9;
+  background-image:
+    linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+    linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+}
+
+.ds-logo-stage img {
+  max-width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+  transition: transform 0.16s ease, width 0.16s ease, height 0.16s ease;
+}
+
+.ds-logo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.ds-logo-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ds-logo-bg-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2px solid #cbd5e1;
+  cursor: pointer;
+}
+
+.ds-logo-bg-dot.is-active {
+  border-color: #eab308;
+  box-shadow: 0 0 0 2px #0f172a;
+}
+
+.ds-logo-bg-dot.bg-checker {
+  background: repeating-conic-gradient(#cbd5e1 0% 25%, #ffffff 0% 50%) 50% / 10px 10px;
+}
+
+.ds-logo-zoom-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-logo-zoom-row input[type="range"] {
+  accent-color: #0f172a;
+  flex: 1;
+  min-width: 90px;
+}
+
+.ds-logo-panel {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ds-logo-tabs {
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 8px;
+  overflow-x: auto;
+}
+
+.ds-logo-tab {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ds-logo-tab.is-active {
+  background: #0f172a;
+  color: #fde047;
+}
+
+.ds-logo-tabpane {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 12.5px;
+}
+
+.ds-logo-tabpane.is-active {
+  display: flex;
+}
+
+.ds-logo-dl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ds-logo-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.ds-logo-color-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.ds-logo-color-chip span.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  flex-shrink: 0;
+}
+
+.ds-logo-meta-list {
+  display: grid;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.ds-logo-meta-row {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+
+.ds-logo-meta-k {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #475569;
+}
+
+.ds-logo-meta-v {
+  font-size: 12px;
+  color: #0f172a;
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.ds-logo-code {
+  width: 100%;
+  min-height: 78px;
+  padding: 8px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  resize: vertical;
+}
+
+.ds-logo-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  background: #0f172a;
+  color: #fde047;
+  border: 1px solid #eab308;
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 10100;
+}
+
+.ds-logo-toast.is-open {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 760px) {
+  .ds-logo-modal-body {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .ds-logo-popover {
+    left: auto;
+    right: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-logo-trigger,
+  .ds-logo-popover,
+  .ds-logo-stage img,
+  .ds-logo-toast {
+    transition: none !important;
+  }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .ds-logo-modal-overlay.is-open,
+  .ds-logo-modal-overlay.is-open * {
+    visibility: visible !important;
+  }
+  .ds-logo-modal-overlay.is-open {
+    position: static;
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+  .ds-logo-modal {
+    box-shadow: none;
+    border: 0;
+    max-height: none;
+  }
+  .ds-logo-tabs,
+  .ds-logo-toolbar,
+  .ds-logo-zoom-row,
+  .ds-logo-modal-close {
+    display: none !important;
+  }
+}
